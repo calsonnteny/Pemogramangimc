@@ -56,6 +56,13 @@ public class Obstacle : MonoBehaviour
     public float damage = 10f;
     public ObstacleState state = ObstacleState.Intact;
 
+    // Rock: collider non-trigger + Rigidbody2D Static (blok fisik).
+    public bool solidBlock;
+    public float minImpactSpeed = 3f;
+    public float stuckTime = 1f;
+    float stuckTimer;
+    float lastStayTime = -1f;
+
     public static Obstacle Spawn(Transform parent, ObstacleKind kind, Vector2 pos)
     {
         var go = new GameObject("Obstacle_" + kind);
@@ -86,7 +93,15 @@ public class Obstacle : MonoBehaviour
                 bc.size = new Vector2(0.9f, 0.6f); bc.offset = new Vector2(0f, 0.35f);
                 break;
         }
-        return go.AddComponent<Obstacle>();
+        var ob = go.AddComponent<Obstacle>();
+        if (kind == ObstacleKind.Rock)
+        {
+            ob.solidBlock = true;
+            bc.isTrigger = false;
+            var rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Static;
+        }
+        return ob;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -100,6 +115,58 @@ public class Obstacle : MonoBehaviour
         Sfx.Play("thud");
         Effects.Burst(transform.position + Vector3.up * 0.5f, new Color(0.55f, 0.5f, 0.45f), 9, car.Rb.GetVelocity() * 0.4f);
         FloatingText.Spawn(transform.position + Vector3.up * 1.4f, "-" + (int)damage + " HP", new Color(1f, 0.3f, 0.3f));
+        if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.2f, 0.25f);
+        Destroy(gameObject);
+    }
+
+    // ---- Rock: blok fisik (non-trigger) ----
+    void OnCollisionEnter2D(Collision2D col)
+    {
+        if (!solidBlock || state != ObstacleState.Intact) return;
+        var car = CarController.From(col.collider);
+        if (car == null) return;
+
+        float vRel = car.Rb != null ? Mathf.Abs(car.Rb.velocity.x) : 0f;
+        if (vRel >= minImpactSpeed) Break(car, true);
+        else stuckTimer = 0f;
+    }
+
+    void OnCollisionStay2D(Collision2D col)
+    {
+        if (!solidBlock || state != ObstacleState.Intact) return;
+        var car = CarController.From(col.collider);
+        if (car == null) return;
+        if (Time.fixedTime == lastStayTime) return; // hitung sekali per fixed step (body + roda)
+        lastStayTime = Time.fixedTime;
+
+        if (car.Speed < 0.5f)
+        {
+            stuckTimer += Time.fixedDeltaTime;
+            if (stuckTimer >= stuckTime) Break(car, false);
+        }
+        else stuckTimer = 0f;
+    }
+
+    void OnCollisionExit2D(Collision2D col)
+    {
+        stuckTimer = 0f;
+        lastStayTime = -1f;
+    }
+
+    void Break(CarController car, bool applyDamage)
+    {
+        if (state != ObstacleState.Intact) return;
+        state = ObstacleState.Destroyed;
+
+        if (applyDamage)
+        {
+            car.Health.TakeDamage(damage);
+            car.SlowDown(0.92f);
+            FloatingText.Spawn(transform.position + Vector3.up * 1.4f, "-" + (int)damage + " HP", new Color(1f, 0.3f, 0.3f));
+        }
+
+        Sfx.Play("thud");
+        Effects.Burst(transform.position + Vector3.up * 0.5f, new Color(0.55f, 0.5f, 0.45f), 9, car.Rb != null ? car.Rb.velocity * 0.4f : Vector2.zero);
         if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.2f, 0.25f);
         Destroy(gameObject);
     }
