@@ -13,6 +13,11 @@ public class StageDef
     // Skala ukuran obstacle (x = panjang sepanjang jalan, y = tinggi). 1 = ukuran asli.
     public Vector2 obstacleScale = Vector2.one;
 
+    // Ekonomi bensin per stage: kapasitas tank (dan isi awal) saat stage dimulai,
+    // dan konsumsi per detik saat gas penuh (boost = 1.5x).
+    public float startFuel = 50f;
+    public float fuelConsumptionRate = 5f;
+
     public float[] pitStart;
     public float[] pitWidth;
     public float rampH;
@@ -75,11 +80,12 @@ public class StageDef
                 return new StageDef
                 {
                     number = 1, length = 200f,
-                    pitStart = new[] { 70f }, pitWidth = new[] { 8f }, rampH = 3f, rampLen = 12f,
+                    pitStart = new[] { 55f, 125f, 175f }, pitWidth = new[] { 8f, 8f, 8f }, rampH = 3f, rampLen = 12f,
                     a1 = 2.0f, f1 = 0.08f, p1 = 0.8f, a2 = 0.9f, f2 = 0.19f, p2 = 1.7f,
-                    zones = new[] { new Vector2(18, 26), new Vector2(44, 52), new Vector2(82, 92) },
+                    zones = new[] { new Vector2(14, 22), new Vector2(40, 50), new Vector2(75, 86), new Vector2(100, 115), new Vector2(145, 160), new Vector2(192, 199) },
                     minZ = 5, maxZ = 8, bigChance = 0.15f,
                     obstacleScale = new Vector2(2f, 1.6f),
+                    startFuel = 55f, fuelConsumptionRate = 5f,
                     fuelX = new[] { 110f },
                     obstacleX = new[] { 25f, 90f, 140f, 190f },
                 };
@@ -87,11 +93,12 @@ public class StageDef
                 return new StageDef
                 {
                     number = 2, length = 300f,
-                    pitStart = new[] { 62f, 112f }, pitWidth = new[] { 11f, 11f }, rampH = 3.5f, rampLen = 13f,
+                    pitStart = new[] { 45f, 120f, 175f, 250f }, pitWidth = new[] { 11f, 11f, 11f, 11f }, rampH = 3.5f, rampLen = 13f,
                     a1 = 2.6f, f1 = 0.085f, p1 = 0.4f, a2 = 1.2f, f2 = 0.20f, p2 = 2.1f,
-                    zones = new[] { new Vector2(18, 28), new Vector2(34, 46), new Vector2(76, 92), new Vector2(126, 142) },
+                    zones = new[] { new Vector2(15, 25), new Vector2(30, 38), new Vector2(70, 85), new Vector2(95, 102), new Vector2(140, 156), new Vector2(205, 215), new Vector2(230, 245), new Vector2(275, 290) },
                     minZ = 6, maxZ = 9, bigChance = 0.22f,
                     obstacleScale = new Vector2(2.2f, 1.8f),
+                    startFuel = 75f, fuelConsumptionRate = 5f,
                     fuelX = new[] { 85f, 235f },
                     obstacleX = new[] { 40f, 105f, 160f, 200f, 265f, 295f },
                 };
@@ -99,11 +106,12 @@ public class StageDef
                 return new StageDef
                 {
                     number = 3, length = 400f,
-                    pitStart = new[] { 55f, 110f, 160f }, pitWidth = new[] { 14f, 14f, 14f }, rampH = 4f, rampLen = 14f,
+                    pitStart = new[] { 45f, 105f, 165f, 215f, 265f, 345f }, pitWidth = new[] { 14f, 14f, 14f, 14f, 14f, 14f }, rampH = 4f, rampLen = 14f,
                     a1 = 3.2f, f1 = 0.09f, p1 = 1.3f, a2 = 1.3f, f2 = 0.21f, p2 = 0.6f,
-                    zones = new[] { new Vector2(24, 38), new Vector2(76, 92), new Vector2(128, 142), new Vector2(180, 192) },
+                    zones = new[] { new Vector2(15, 28), new Vector2(65, 82), new Vector2(90, 100), new Vector2(125, 145), new Vector2(185, 195), new Vector2(235, 245), new Vector2(290, 305), new Vector2(315, 325), new Vector2(375, 390) },
                     minZ = 7, maxZ = 10, bigChance = 0.3f,
                     obstacleScale = new Vector2(2.4f, 2f),
+                    startFuel = 125f, fuelConsumptionRate = 5.5f,
                     fuelX = new[] { 140f, 300f },
                     obstacleX = new[] { 85f, 200f, 250f, 330f, 370f, 395f },
                 };

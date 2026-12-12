@@ -146,6 +146,8 @@ public class GameManager : MonoBehaviour
         var def = CarCatalog.All[SelectedCar];
         float gy = info.HeightAt(stage.startX);
         var car = CarController.Create(def, new Vector2(stage.startX, gy + def.wheelPx / def.ppu + 0.45f), levelRoot.transform);
+        // Economy bensin per stage (menimpa nilai FuelTank upgrade untuk run ini).
+        car.Fuel.Init(stage.startFuel, stage.fuelConsumptionRate);
 
         run = levelRoot.AddComponent<RunManager>();
         run.Init(car, stage, info);
