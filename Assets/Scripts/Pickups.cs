@@ -71,7 +71,9 @@ public class Obstacle : MonoBehaviour
             case ObstacleKind.Rock:
                 sr.sprite = SpriteLibrary.Rock;
                 go.transform.localScale = Vector3.one * 1.5f;
-                bc.size = new Vector2(0.9f, 0.6f); bc.offset = new Vector2(0f, 0.35f);
+                // Collider mengikuti batas sprite Rock (16x12 px @ 16 ppu = 1.0 x 0.75,
+                // pivot bottom-center). Versi lama 0.9 x 0.6 lebih kecil dari batu tampak.
+                bc.size = new Vector2(1f, 0.75f); bc.offset = new Vector2(0f, 0.375f);
                 break;
             case ObstacleKind.Barrel:
                 sr.sprite = SpriteLibrary.Barrel;
