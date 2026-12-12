@@ -36,7 +36,11 @@ public static class LevelBuilder
         {
             float ox = s.obstacleX[i];
             if (s.InPit(ox)) continue;
-            Obstacle.Spawn(root, (ObstacleKind)(i % 3), new Vector2(ox, s.Height(ox)));
+            var ob = Obstacle.Spawn(root, (ObstacleKind)(i % 3), new Vector2(ox, s.Height(ox)));
+            ob.transform.localScale = new Vector3(
+                ob.transform.localScale.x * s.obstacleScale.x,
+                ob.transform.localScale.y * s.obstacleScale.y,
+                1f);
         }
 
         var zs = root.gameObject.AddComponent<ZombieSpawner>();
