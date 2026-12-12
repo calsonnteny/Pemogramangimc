@@ -79,4 +79,21 @@ public static class GameInput
     public static bool Brake { get { return Held(K.Left) || Held(K.A); } }
     public static bool Boost { get { return Held(K.Space); } }
     public static bool Confirm { get { return Pressed(K.Enter); } }
+
+    // Tembak: klik kiri / tap jari. Space sengaja tidak dipakai karena dipakai boost.
+    public static bool FirePressed
+    {
+        get
+        {
+#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame) return true;
+            var touch = Touchscreen.current;
+            return touch != null && touch.primaryTouch.press.wasPressedThisFrame;
+#else
+            if (Input.GetMouseButtonDown(0)) return true;
+            return Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began;
+#endif
+        }
+    }
 }

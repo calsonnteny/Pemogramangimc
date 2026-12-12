@@ -157,6 +157,11 @@ public class CarController : MonoBehaviour
 
         Boost = maxBoost;
         State = CarState.Driving;
+
+        // Senjata: otomatis menempel di mobil (mobil dibuat runtime, tidak ada prefab).
+        // Kalau sudah ada (mis. dipasang manual), tidak diduplikasi.
+        if (gameObject.GetComponent<Weapon>() == null)
+            gameObject.AddComponent<Weapon>();
     }
 
     void ApplyUpgrades()

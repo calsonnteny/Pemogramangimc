@@ -119,4 +119,28 @@ public class ZombieHit : MonoBehaviour
         if (r < 0.9f) return 10;
         return 25;
     }
+
+    // --- Senjata (peluru) ---
+    // Default 1 = satu tembakan angkur. Tidak mengubah damage tabrakan maupun ekonomi.
+    public float bulletHealth = 1f;
+
+    public void HitByBullet(float damage, Vector2 dir)
+    {
+        if (state != ZombieState.Walk) return;
+
+        bulletHealth -= damage;
+        if (bulletHealth > 0f) return;
+
+        state = ZombieState.Dead;
+        deadT = 0f;
+        vel = new Vector2(dir.x * 2.5f, 4f + Random.value * 2f);
+        sr.sortingOrder = 12;
+
+        var col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = false;
+
+        Effects.Burst(transform.position + Vector3.up, new Color(0.8f, 0.15f, 0.1f), 10, vel * 0.4f);
+        Sfx.Play("hit", 0.7f);
+        if (CameraFollow.Instance != null) CameraFollow.Instance.Shake(0.08f, 0.12f);
+    }
 }
